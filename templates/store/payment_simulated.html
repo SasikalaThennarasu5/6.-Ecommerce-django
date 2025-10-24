@@ -1,0 +1,11 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h3>Simulated Payment Page</h3>
+<p>Order ID: <strong>{{ order_id }}</strong></p>
+<p>Amount to pay: <strong>₹{{ total }}</strong></p>
+<p>This is a simulated Razorpay checkout. To integrate real Razorpay, replace the JS with Razorpay Checkout and provide keys in settings.py.</p>
+<!-- Simulated "pay" button -->
+<form method="post" action="/invoice/">{% csrf_token %}
+  <button class="btn btn-primary" type="submit">Simulate successful payment & Download Invoice</button>
+</form>
+{% endblock %}

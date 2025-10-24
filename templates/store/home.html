@@ -1,0 +1,47 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-md-3">
+    <h5>Categories</h5>
+    <ul class="list-group">
+      {% for c in categories %}
+      <li class="list-group-item"><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></li>
+      {% empty %}<li class="list-group-item">No categories</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="col-md-9">
+    <h3>Featured</h3>
+    <div class="row mb-3">
+      {% for p in featured %}
+      <div class="col-md-4">
+        <div class="card product-card mb-3">
+          {% if p.image %}<img src="{{ p.image.url }}" class="card-img-top">{% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ p.name }}</h5>
+            <p class="card-text">₹{{ p.price }}</p>
+            <a href="{{ p.get_absolute_url }}" class="btn btn-sm btn-outline-primary">View</a>
+            <a href="/cart/add/{{ p.slug }}/" class="btn btn-sm btn-success">Add to cart</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <h3>All Products</h3>
+    <div class="row">
+      {% for p in products %}
+      <div class="col-md-3">
+        <div class="card product-card mb-3">
+          {% if p.image %}<img src="{{ p.image.url }}" class="card-img-top">{% endif %}
+          <div class="card-body">
+            <h6 class="card-title">{{ p.name }}</h6>
+            <p class="card-text">₹{{ p.price }}</p>
+            <a href="{{ p.get_absolute_url }}" class="btn btn-sm btn-outline-primary">View</a>
+            <a href="/cart/add/{{ p.slug }}/" class="btn btn-sm btn-success">Add</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
